@@ -8,30 +8,31 @@
 <meta property="og:title" content="ivyora — Games Studio">
 <meta property="og:description" content="Clever puzzle games that respect your mind.">
 <meta property="og:image" content="https://hudasalem176.github.io/icon.png">
-<meta name="theme-color" content="#070a1f">
+<meta name="theme-color" content="#09090b">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070a1f; --bg2: #0d1236; --card: rgba(21, 26, 64, .62);
-    --ink: #eef0ff; --soft: #a9afd6; --line: rgba(255,255,255,.1);
-    --mint: #7df9e0; --vine: #4ade80; --violet: #a78bfa; --rose: #f472b6;
-    --grad: linear-gradient(120deg, var(--mint), var(--vine) 40%, var(--violet) 80%);
+    /* ivyora brand: ink black, white type, violet #6546A5 slash */
+    --bg: #09090b; --bg2: #141218; --card: rgba(24, 22, 30, .7);
+    --ink: #ffffff; --soft: #a7a3b3; --line: rgba(255,255,255,.1);
+    --brand: #6546A5; --mint: #9a80dd; --vine: #7ed3a0; --violet: #6546A5; --rose: #e0718f;
+    --grad: linear-gradient(120deg, #6546A5, #8467c8);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden;
-    font-family: "Tajawal", "Space Grotesk", system-ui, sans-serif; line-height: 1.7;
+    font-family: "Cairo", "Bahnschrift", "Space Grotesk", system-ui, sans-serif; line-height: 1.7;
   }
-  html[lang="en"] body { font-family: "Space Grotesk", "Tajawal", system-ui, sans-serif; }
+  html[lang="en"] body { font-family: "Bahnschrift", "Space Grotesk", "Cairo", system-ui, sans-serif; }
   a { color: inherit; }
   #sky { position: fixed; inset: 0; z-index: -2; }
   .glow {
     position: fixed; z-index: -1; width: 520px; height: 520px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(125,249,224,.13), transparent 65%);
+    background: radial-gradient(circle, rgba(139,108,214,.13), transparent 65%);
     pointer-events: none; transform: translate(-50%, -50%); transition: opacity .3s;
   }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -39,11 +40,11 @@
   /* nav */
   nav {
     position: fixed; top: 0; inset-inline: 0; z-index: 10;
-    backdrop-filter: blur(14px); background: rgba(7,10,31,.55); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px); background: rgba(9,9,11,.6); border-bottom: 1px solid var(--line);
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Space Grotesk"; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; direction: ltr; }
-  .logo svg { width: 30px; height: 30px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Bahnschrift", "Space Grotesk"; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; direction: ltr; }
+  .logo img { height: 22px; width: auto; display: block; }
   .links { display: flex; gap: 22px; align-items: center; }
   .links a { text-decoration: none; color: var(--soft); font-weight: 500; transition: color .2s; }
   .links a:hover { color: var(--mint); }
@@ -52,27 +53,29 @@
     border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 700; cursor: pointer;
     transition: background .2s, border-color .2s;
   }
-  .lang:hover { border-color: var(--mint); background: rgba(125,249,224,.1); }
+  .lang:hover { border-color: var(--mint); background: rgba(139,108,214,.1); }
   @media (max-width: 680px) { .links a { display: none; } }
 
   /* hero */
   .hero { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 100px 0 60px; }
   .badge {
     display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
-    border: 1px solid rgba(125,249,224,.3); background: rgba(125,249,224,.07); color: var(--mint);
+    border: 1px solid rgba(139,108,214,.3); background: rgba(139,108,214,.07); color: var(--mint);
     font-size: .92rem; font-weight: 500; animation: rise .8s both;
   }
   .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--vine); box-shadow: 0 0 12px var(--vine); animation: pulse 1.8s infinite; }
-  .brand {
-    font-family: "Space Grotesk"; font-weight: 700; direction: ltr;
-    font-size: clamp(4rem, 15vw, 10rem); line-height: 1; margin: 22px 0 8px; letter-spacing: -.02em;
+  .brand { position: relative; width: min(760px, 88vw); margin: 40px auto 26px; }
+  .brand img { width: 100%; display: block; animation: wipe 1.3s .35s cubic-bezier(.7,0,.2,1) both; }
+  .brand::before {
+    content: ""; position: absolute; top: -12%; bottom: -12%; width: 9%; left: 0;
+    background: var(--brand); transform: skewX(-32deg); animation: slash 1.3s .35s cubic-bezier(.7,0,.2,1) both;
   }
-  .brand span {
-    display: inline-block; line-height: 1.2; padding: 0 .03em .1em; background: var(--grad); background-size: 200% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: drop .9s cubic-bezier(.2,.9,.3,1.3) both, shine 6s linear infinite;
+  .brand::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+    background-size: 250% 100%; mix-blend-mode: overlay; animation: sweep 5s 2s ease-in-out infinite;
+    -webkit-mask: url(logo.png) center/100% 100% no-repeat; mask: url(logo.png) center/100% 100% no-repeat;
   }
-  .brand span:hover { animation: wobble .5s; }
   .tagline { font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: var(--soft); max-width: 640px; margin: 0 auto 32px; animation: rise .9s .5s both; }
   .tagline b { color: var(--ink); }
   .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: rise .9s .7s both; }
@@ -80,9 +83,9 @@
     display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 14px;
     font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; cursor: pointer; border: 0; font: inherit;
   }
-  .btn.primary { background: var(--grad); color: #071021; box-shadow: 0 10px 30px -10px rgba(125,249,224,.6); }
+  .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px -10px rgba(139,108,214,.6); }
   .btn.ghost { border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); }
-  .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -12px rgba(125,249,224,.7); }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -12px rgba(139,108,214,.7); }
   .scroll { margin-top: 56px; color: var(--soft); font-size: .85rem; animation: rise 1s 1s both; }
   .scroll::after { content: ""; display: block; width: 2px; height: 40px; margin: 10px auto 0; background: linear-gradient(var(--mint), transparent); animation: drip 1.8s infinite; }
 
@@ -102,16 +105,16 @@
   .seq { display: flex; gap: 10px; flex-wrap: wrap; direction: ltr; justify-content: center; }
   .seq b {
     width: 60px; height: 60px; display: grid; place-items: center; border-radius: 16px; font-size: 1.5rem;
-    background: rgba(255,255,255,.05); border: 1px solid var(--line); font-family: "Space Grotesk";
+    background: rgba(255,255,255,.05); border: 1px solid var(--line); font-family: "Bahnschrift", "Space Grotesk";
   }
   .seq b.q { border: 2px dashed var(--mint); color: var(--mint); animation: pulse 1.6s infinite; }
   .opts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; direction: ltr; }
   .opts button {
     width: 72px; height: 52px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.06);
-    color: var(--ink); font: 700 1.2rem "Space Grotesk"; cursor: pointer; transition: transform .15s, background .2s, border-color .2s;
+    color: var(--ink); font: 700 1.2rem "Bahnschrift", "Space Grotesk"; cursor: pointer; transition: transform .15s, background .2s, border-color .2s;
   }
   .opts button:hover { transform: translateY(-3px); border-color: var(--mint); }
-  .opts button.ok { background: rgba(74,222,128,.25); border-color: var(--vine); }
+  .opts button.ok { background: rgba(126,211,160,.25); border-color: var(--vine); }
   .opts button.no { background: rgba(244,114,182,.2); border-color: var(--rose); animation: shake .4s; }
   .verdict { text-align: center; min-height: 1.7em; font-weight: 700; }
 
@@ -122,21 +125,21 @@
     background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(10px);
     transform-style: preserve-3d; transition: transform .15s ease-out, border-color .3s;
   }
-  .game:hover { border-color: rgba(125,249,224,.45); }
+  .game:hover { border-color: rgba(139,108,214,.45); }
   .game::before {
     content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(125,249,224,.16), transparent 45%);
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(139,108,214,.16), transparent 45%);
   }
   .game.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; }
   @media (max-width: 760px) { .game.featured { grid-template-columns: 1fr; text-align: center; } .game.featured .tags, .game.featured .gbtns { justify-content: center; } }
-  .gicon { width: 100%; max-width: 220px; aspect-ratio: 1; border-radius: 40px; margin: 0 auto; display: block; box-shadow: 0 25px 50px -20px rgba(125,249,224,.5); animation: float 5s ease-in-out infinite; }
-  .status { display: inline-block; font-size: .8rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: rgba(74,222,128,.15); color: var(--vine); }
+  .gicon { width: 100%; max-width: 220px; aspect-ratio: 1; border-radius: 40px; margin: 0 auto; display: block; box-shadow: 0 25px 50px -20px rgba(139,108,214,.5); animation: float 5s ease-in-out infinite; }
+  .status { display: inline-block; font-size: .8rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: rgba(126,211,160,.15); color: var(--vine); }
   .game h3 { font-size: 1.9rem; margin: 10px 0 2px; }
   .game .sub { color: var(--mint); margin: 0 0 12px; font-weight: 500; }
   .game p { color: var(--soft); margin: 0 0 16px; }
   .stats { display: flex; gap: 26px; flex-wrap: wrap; margin: 6px 0 18px; }
   .stats div { font-size: .9rem; color: var(--soft); }
-  .stats strong { display: block; font: 700 1.8rem "Space Grotesk"; color: var(--ink); }
+  .stats strong { display: block; font: 700 1.8rem "Bahnschrift", "Space Grotesk", sans-serif; color: var(--ink); }
   .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
   .tags span { font-size: .85rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
   .gbtns { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -147,14 +150,14 @@
   /* values */
   .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 36px; }
   .value { padding: 26px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); transition: transform .3s, border-color .3s; }
-  .value:hover { transform: translateY(-6px); border-color: rgba(167,139,250,.5); }
+  .value:hover { transform: translateY(-6px); border-color: rgba(139,108,214,.5); }
   .value .ic { font-size: 2rem; }
   .value h4 { margin: 8px 0 6px; font-size: 1.2rem; }
   .value p { margin: 0; color: var(--soft); }
 
   /* contact */
-  .contact { text-align: center; padding: 60px 24px; border-radius: 32px; background: linear-gradient(135deg, rgba(125,249,224,.12), rgba(167,139,250,.12)); border: 1px solid var(--line); }
-  .mail { font: 700 clamp(1.1rem, 3vw, 1.6rem) "Space Grotesk"; direction: ltr; display: inline-block; margin: 10px 0 20px; word-break: break-all; }
+  .contact { text-align: center; padding: 60px 24px; border-radius: 32px; background: linear-gradient(135deg, rgba(139,108,214,.12), rgba(139,108,214,.12)); border: 1px solid var(--line); }
+  .mail { font: 700 clamp(1.1rem, 3vw, 1.6rem) "Bahnschrift", "Space Grotesk"; direction: ltr; display: inline-block; margin: 10px 0 20px; word-break: break-all; }
 
   footer { padding: 40px 0 50px; color: var(--soft); text-align: center; font-size: .92rem; }
   footer .flinks { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
@@ -163,6 +166,9 @@
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px); background: var(--bg2); border: 1px solid var(--mint); padding: 10px 20px; border-radius: 12px; transition: transform .35s; z-index: 20; }
   .toast.show { transform: translate(-50%, 0); }
 
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes slash { 0% { left: -10%; opacity: 1; } 85% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  @keyframes sweep { 0%, 60% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
   @keyframes drop { from { opacity: 0; transform: translateY(-80px) rotate(-12deg); } }
   @keyframes shine { to { background-position: -200% 0; } }
@@ -182,8 +188,7 @@
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="ivyora">
-      <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7df9e0"/><stop offset=".5" stop-color="#4ade80"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M16 29C16 20 9 17 5 9c7 0 11 4 11 10 0-6 4-10 11-10-4 8-11 11-11 20z" fill="url(#lg)"/><circle cx="16" cy="6" r="3" fill="url(#lg)"/></svg>
-      ivyora
+      <img src="logo.png" alt="IVYORA">
     </a>
     <div class="links">
       <a href="#games" data-i18n="navGames"></a>
@@ -198,7 +203,7 @@
   <header class="hero">
     <div class="wrap">
       <div class="badge"><i></i><span data-i18n="badge"></span></div>
-      <h1 class="brand" id="brand" aria-label="ivyora"></h1>
+      <h1 class="brand"><img src="logo.png" alt="IVYORA"></h1>
       <p class="tagline" data-i18n-html="tagline"></p>
       <div class="cta">
         <a class="btn primary" href="#games" data-i18n="ctaGames"></a>
@@ -286,6 +291,24 @@ const GAMES = [
       desc: "Do you trust your logic? 100 hand-crafted puzzles across five mysterious worlds: mirrors that flip your moves, numbers that hide pictures, and challenges you sometimes solve by doing nothing at all. Trivia won't save you here. You'll need to see what others miss.",
       stats: [["100", "levels"], ["5", "worlds"], ["19+", "puzzle types"]],
       tags: ["Dawn Gate", "Gear Workshop", "Pattern Ocean", "Mirror World", "The Void", "Plays offline"]
+    }
+  },
+  {
+    icon: "arena.png",
+    play: "https://play.google.com/store/apps/details?id=com.arenaofsnakes.game",
+    privacy: "privacy-arena.html",
+    featured: true,
+    ar: {
+      name: "ساحة الثعابين", sub: "كُل، اكبر، وتغلّب على الجميع", status: "متاحة الآن",
+      desc: "ادخل الساحة واجعل ثعبانك الأطول! 16 شخصية لكل منها قدرة خاصة، و6 ساحات بقوانين مختلفة: ممرات سرعة في مدينة النيون، وآبار جاذبية في الفضاء، وحمم تنفجر تحت ذيلك. واجه خصومًا أذكياء يتوقعون حركتك، واجمع القوى، وافتح أشكالًا جديدة، وأثبت أنك سيد الساحة.",
+      stats: [["16", "شخصية"], ["6", "ساحات"], ["100", "تحدٍّ"]],
+      tags: ["مدينة النيون", "الفضاء العميق", "البركان", "مملكة الجليد", "الأدغال", "البُعد المظلم"]
+    },
+    en: {
+      name: "Arena of Snakes", sub: "Eat, grow and outsmart everyone", status: "Available now",
+      desc: "Enter the arena and become the longest snake alive! 16 characters, each with a unique ability, and 6 arenas with their own rules: speed lanes in Neon City, gravity wells in Deep Space, lava that erupts right under your tail. Face smart rivals that predict your moves, grab power-ups, unlock skins and prove you rule the arena.",
+      stats: [["16", "characters"], ["6", "arenas"], ["100", "challenges"]],
+      tags: ["Neon City", "Deep Space", "Volcanic", "Ice Kingdom", "Jungle", "Dark Dimension"]
     }
   }
 ];
@@ -389,8 +412,6 @@ document.getElementById("lang").onclick = () => {
   applyLang();
 };
 
-/* brand letters */
-document.getElementById("brand").innerHTML = [..."ivyora"].map((c, i) => `<span style="animation-delay:${i * .08}s, 0s">${c}</span>`).join("");
 
 /* teaser */
 function buildOpts() {
@@ -465,7 +486,7 @@ function resize() {
   cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
   stars = Array.from({ length: Math.min(140, innerWidth / 8) }, () => ({
     x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.6 + .4) * devicePixelRatio,
-    vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, h: [168, 142, 258][Math.floor(Math.random() * 3)]
+    vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, h: 262, sat: Math.random() < .4 ? 45 : 0
   }));
 }
 addEventListener("resize", resize); resize();
@@ -474,14 +495,14 @@ function burst(el) {
   const r = el.getBoundingClientRect();
   for (let i = 0; i < 60; i++) {
     const a = Math.random() * Math.PI * 2, s = Math.random() * 6 + 2;
-    sparks.push({ x: (r.left + r.width / 2) * devicePixelRatio, y: (r.top + r.height / 2) * devicePixelRatio, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, h: [168, 142, 258, 330][i % 4] });
+    sparks.push({ x: (r.left + r.width / 2) * devicePixelRatio, y: (r.top + r.height / 2) * devicePixelRatio, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, h: 262, sat: i % 3 ? 45 : 0 });
   }
 }
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function tick() {
   ctx.clearRect(0, 0, W, H);
   const g = ctx.createRadialGradient(W * .5, 0, 0, W * .5, 0, H);
-  g.addColorStop(0, "#111845"); g.addColorStop(1, "#070a1f");
+  g.addColorStop(0, "#17121f"); g.addColorStop(1, "#09090b");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const link = 120 * devicePixelRatio;
   stars.forEach((s, i) => {
@@ -489,19 +510,19 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (s.x < 0) s.x = W; if (s.x > W) s.x = 0; if (s.y < 0) s.y = H; if (s.y > H) s.y = 0;
     const dm = Math.hypot(s.x - mouse.x, s.y - mouse.y);
     if (dm < link * 1.4) {
-      ctx.strokeStyle = `hsla(${s.h},90%,70%,${.35 * (1 - dm / (link * 1.4))})`;
+      ctx.strokeStyle = `hsla(262,45%,62%,${.4 * (1 - dm / (link * 1.4))})`;
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
     }
     for (let j = i + 1; j < stars.length; j++) {
       const o = stars[j], d = Math.hypot(s.x - o.x, s.y - o.y);
       if (d < link) { ctx.strokeStyle = `rgba(169,175,214,${.12 * (1 - d / link)})`; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(o.x, o.y); ctx.stroke(); }
     }
-    ctx.fillStyle = `hsla(${s.h},90%,75%,.9)`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+    ctx.fillStyle = `hsla(${s.h},${s.sat}%,${s.sat ? 66 : 92}%,.85)`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
   });
   sparks = sparks.filter(p => p.life > 0);
   sparks.forEach(p => {
     p.x += p.vx; p.y += p.vy; p.vy += .12; p.life -= .018;
-    ctx.fillStyle = `hsla(${p.h},95%,65%,${p.life})`; ctx.beginPath(); ctx.arc(p.x, p.y, 3 * devicePixelRatio * p.life, 0, 7); ctx.fill();
+    ctx.fillStyle = `hsla(${p.h},${p.sat}%,${p.sat ? 62 : 95}%,${p.life})`; ctx.beginPath(); ctx.arc(p.x, p.y, 3 * devicePixelRatio * p.life, 0, 7); ctx.fill();
   });
   requestAnimationFrame(tick);
 })();
